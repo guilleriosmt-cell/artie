@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTIE - Refacciones Línea Blanca</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;color:#222;background:#fafafa;line-height:1.5}
+  .container{max-width:1000px;margin:auto;padding:0 16px}
+  header{background:#fff;border-bottom:1px solid #ddd;padding:14px 0;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+  .logo{height:60px;width:auto;display:block}
+  nav a{margin-left:16px;text-decoration:none;color:#0066cc;font-weight:600}
+  .hero{background:#0066cc;color:#fff;padding:60px 0;text-align:center}
+  .hero h1{font-size:2rem;margin-bottom:8px}
+  .hero p{font-size:1.1rem;opacity:.95;margin-bottom:20px}
+  .cta{background:#ff6600;color:#fff;padding:12px 25px;border:none;border-radius:5px;font-size:1rem;cursor:pointer}
+  .filtros{background:#fff;padding:24px 0;border-bottom:1px solid #eee}
+  .filtros .container{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+  select{padding:12px 14px;border:1px solid #ccc;border-radius:6px;font-size:1rem;min-width:200px;background:#fff}
+  .parts{padding:32px 0}
+  .parts h2{margin-bottom:16px;color:#0066cc}
+  .parts-list{list-style:none;padding:0}
+  .parts-list li{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee;background:#fff}
+  .parts-list li:last-child{border-bottom:none}
+  .estado{font-weight:700;padding:4px 10px;border-radius:4px;font-size:.9rem}
+  .en-existencia{background:#e7f7ea;color:#1b7a34}
+  .agotado{background:#fdecea;color:#b00020}
+  .admin{margin-top:10px;padding:14px;border:1px dashed #ccc;background:#fdfdfd;border-radius:6px;display:none}
+  .admin h3{margin-bottom:10px;font-size:1rem}
+  .admin input{padding:8px;border:1px solid #ccc;border-radius:4px;width:calc(50% - 8px);margin-right:8px}
+  .admin button{padding:8px 14px;border:none;background:#0066cc;color:#fff;border-radius:4px;cursor:pointer}
+  .admin button.del{background:#b00020}
+  .variables{padding:32px 0;background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee}
+  .variables h2{margin-bottom:12px;color:#0066cc}
+  .contact{background:#0066cc;color:#fff;padding:32px 0;text-align:center}
+  .contact h2{margin-bottom:16px}
+  .whatsapp{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:700;margin:6px 4px}
+  .ubicacion{color:#fff;text-decoration:underline;margin-top:12px;display:inline-block}
+  footer{background:#222;color:#aaa;padding:24px 0;text-align:center;font-size:.9rem}
+  @media(max-width:600px){select{min-width:140px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <img src="assets/logo-artie.png" alt="Logo Artie" class="logo">
+  <nav>
+    <a href="#partes">Partes</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Reparamos y venden tus electrodomésticos</h1>
+  <p>Refacciones de calidad, servicio rápido y atención personalizada.</p>
+  <a href="#contacto" class="cta">Cotizar por WhatsApp</a>
+</section>
+
+<section class="filtros" id="filtros">
+  <div class="container">
+    <label style="font-weight:600;margin-right:6px">Marca:</label>
+    <select id="marca">
+      <option value="">Todas las marcas</option>
+      <option value="SAMSUNG">SAMSUNG</option>
+      <option value="LG">LG</option>
+      <option value="ACROS">ACROS</option>
+      <option value="WHIRPOOL">WHIRPOOL</option>
+      <option value="WESTING">WESTING</option>
+      <option value="MABE">MABE</option>
+      <option value="DAEWOO">DAEWOO</option>
+      <option value="MAYTAG">MAYTAG</option>
+      <option value="EASY">EASY</option>
+    </select>
+
+    <label style="font-weight:600;margin-right:6px">Tipo:</label>
+    <select id="tipo">
+      <option value="">Todos los tipos</option>
+      <option value="Lavadora">Lavadora</option>
+      <option value="Refrigerador">Refrigerador</option>
+      <option value="Refacción">Refacción</option>
+    </select>
+
+    <button id="adminBtn" style="margin-left:auto;padding:10px 16px;border:none;background:#555;color:#fff;border-radius:4px;cursor:pointer">Administrar publicaciones</button>
+  </div>
+</section>
+
+<section class="parts" id="partes">
+  <div class="container">
+    <h2>Partes disponibles</h2>
+    <ul class="parts-list" id="listaPartes"></ul>
+  </div>
+</section>
+
+<div class="admin" id="panelAdmin">
+  <div class="container">
+    <h3>Agregar / eliminar publicaciones</h3>
+    <input type="text" id="nuevaParte" placeholder="Nombre de la parte">
+    <select id="nuevoEstado">
+      <option value="en-existencia">En existencia</option>
+      <option value="agotado">Agotado</option>
+    </select>
+    <button onclick="agregarParte()">Agregar</button>
+    <p style="margin-top:10px;color:#666;font-size:.9rem">Cada parte muestra si está en existencia o agotado.</p>
+  </div>
+</div>
+
+<section class="variables" id="variables">
+  <div class="container">
+    <h2>Variables</h2>
+    <p>Partes americanas digitales y otras referencias no listadas. Consulte disponibilidad por WhatsApp.</p>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container">
+    <h2>Contáctanos</h2>
+    <a href="https://wa.me/5553200741" class="whatsapp" target="_blank">WhatsApp 5553200741</a>
+    <a href="https://wa.me/5657222992" class="whatsapp" target="_blank">WhatsApp 5657222992</a>
+    <a href="https://wa.me/5569555324" class="whatsapp" target="_blank">WhatsApp 5569555324</a>
+    <a href="https://www.google.com.mx/maps/place/Calle+26+33,+Maravillas,+57410+Cdad.+Nezahualc%C3%B3yotl,+M%C3%A9x./@19.4133161,-99.0490033,677m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85d1fc92a8ae9a6f:0x81a7b5f896419021!8m2!3d19.4133161!4d-99.0464284!16s%2Fg%2F11c2bv73s2?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" class="ubicacion" target="_blank">Ver ubicación exacta</a>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="container">© 2026 ARTIE - Refacciones Línea Blanca. Todos los derechos reservados.</div>
+</footer>
+
+<script>
+const partes = [
+  {nombre:"TINAS", estado:"en-existencia"},
+  {nombre:"FALDONES", estado:"en-existencia"},
+  {nombre:"MOTORES", estado:"en-existencia"},
+  {nombre:"TRANSMISIONES", estado:"en-existencia"},
+  {nombre:"TARJETAS", estado:"en-existencia"},
+  {nombre:"COPETES", estado:"en-existencia"},
+  {nombre:"ARNES", estado:"en-existencia"},
+  {nombre:"TABLERO", estado:"en-existencia"},
+  {nombre:"TAPAS", estado:"en-existencia"},
+  {nombre:"ACTUADOR", estado:"en-existencia"},
+  {nombre:"CELENOIDE", estado:"en-existencia"},
+  {nombre:"PROGRAMADOR", estado:"en-existencia"},
+  {nombre:"AGITADORES", estado:"en-existencia"},
+  {nombre:"AROS", estado:"en-existencia"},
+  {nombre:"ZÓCALO", estado:"en-existencia"},
+  {nombre:"TRIPIE", estado:"en-existencia"},
+  {nombre:"BOMBAS DE AGUA", estado:"en-existencia"},
+  {nombre:"PERILLAS", estado:"en-existencia"},
+  {nombre:"SEGUROS DE PUERTA", estado:"en-existencia"},
+  {nombre:"MANGUERAS", estado:"en-existencia"},
+  {nombre:"FLECHAS", estado:"en-existencia"},
+  {nombre:"HUECAS (TUBO BASQUET)", estado:"en-existencia"},
+  {nombre:"ACTUADORES LLEVA PINES DE DIFERENTE TAMAÑO", estado:"en-existencia"},
+  {nombre:"OTRA", estado:"agotado"}
+];
+
+document.getElementById('marca').addEventListener('change', render);
+document.getElementById('tipo').addEventListener('change', render);
+
+function render(){
+  const marca = document.getElementById('marca').value;
+  const tipo = document.getElementById('tipo').value;
+  const lista = document.getElementById('listaPartes');
+  lista.innerHTML = '';
+
+  partes.forEach(p => {
+    const matchMarca = !marca || marca === 'Todas las marcas' ||
+      (marca === 'SAMSUNG' && p.nombre.includes('SAMSUNG')) ||
+      (marca === 'LG' && p.nombre.includes('LG')) ||
+      (marca === 'ACROS' && p.nombre.includes('ACROS')) ||
+      (marca === 'WHIRPOOL' && p.nombre.includes('WHIRPOOL')) ||
+      (marca === 'WESTING' && p.nombre.includes('WESTING')) ||
+      (marca === 'MABE' && p.nombre.includes('MABE')) ||
+      (marca === 'DAEWOO' && p.nombre.includes('DAEWOO')) ||
+      (marca === 'MAYTAG' && p.nombre.includes('MAYTAG')) ||
+      (marca === 'EASY' && p.nombre.includes('EASY'));
+
+    if (matchMarca) {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${p.nombre}</span>
+        <span class="estado ${p.estado === 'en-existencia' ? 'en-existencia' : 'agotado'}">${p.estado === 'en-existencia' ? 'En existencia' : 'Agotado'}</span>
+      `;
+      lista.appendChild(li);
+    }
+  });
+
+  if (lista.children.length === 0) {
+    const li = document.createElement('li');
+    li.textContent = 'No hay partes disponibles para los filtros seleccionados.';
+    li.style.color = '#999';
+    lista.appendChild(li);
+  }
+}
+
+function agregarParte(){
+  const input = document.getElementById('nuevaParte');
+  const est = document.getElementById('nuevoEstado').value;
+  if(!input.value.trim()) return alert('Escribe un nombre');
+  partes.push({nombre: input.value.trim(), estado: est});
+  localStorage.setItem('partesArtie', JSON.stringify(partes));
+  input.value='';
+  render();
+}
+</script>
+</body>
+</html>
